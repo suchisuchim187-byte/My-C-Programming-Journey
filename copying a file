@@ -1,0 +1,32 @@
+#include<stdio.h>
+int main()
+{
+    FILE *sourcefile,*targetfile;
+    char sourcepath[100],targetpath[100];
+    char ch;
+    printf("Enter the source file path:\n");
+    scanf("%s",sourcepath);
+    printf("Enter the target file path:\n");
+    scanf("%s",targetpath);
+    sourcefile=fopen(sourcepath,"r");
+    if(sourcefile==NULL)
+    {
+        printf("Unable to open the file.");
+        return 1;
+    }
+    targetfile=fopen(targetpath,"r");
+    if(targetfile==NULL)
+    {
+        printf("Unable to open the file.");
+        return 1;
+    }
+    while(ch=fgetc(sourcefile)!=EOF)
+    {
+        fputc(ch,targetfile);
+    }
+    printf("FIle copied successfully");
+
+    fclose(sourcefile);
+    fclose(targetfile);
+    return 0;
+}
